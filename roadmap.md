@@ -1,0 +1,4 @@
+- [ ] Reduce homepage headline size.
+- [ ] Apply frosted-glass styling to homepage surfaces.
+- [ ] Add working top-left language selection.
+- [ ] Verify mobile and desktop appearance and language switching.
