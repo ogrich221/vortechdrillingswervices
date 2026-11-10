@@ -6,7 +6,9 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { LanguageProvider, languages, useLanguage } from "@/lib/language";
 import hero from "@/assets/hero-rig.jpg";
 import bit from "@/assets/drill-bit.jpg";
-import offshore from "@/assets/proj-offshore.jpg";
+import offshore from "@/assets/offshore-daylight.jpg";
+import mining from "@/assets/mining-field.jpg";
+import crew from "@/assets/drilling-crew.jpg";
 import geo from "@/assets/proj-geo.jpg";
 
 export const Route = createFileRoute("/")({
@@ -159,14 +161,16 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             ["Oil & Gas", "Onshore and offshore wells to 9,000 m TVD.", offshore, "M4 20h16M8 20V8l4-4 4 4v12"],
-            ["Mining Exploration", "Diamond core recovery above 98% in fractured rock.", bit, "M12 3l8 6-8 12L4 9z"],
+            ["Mining Exploration", "Diamond core recovery above 98% in fractured rock.", mining, "M12 3l8 6-8 12L4 9z"],
             ["Geothermal & Infrastructure", "High-temp wells operating at 350°C bottomhole.", geo, "M12 3c3 4 5 7 5 10a5 5 0 01-10 0c0-3 2-6 5-10z"],
           ].map(([title, p, img, d], i) => (
-            <article key={title} tabIndex={0} className="reveal group relative h-[460px] overflow-hidden rounded-lg border border-border glass p-8 outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ transitionDelay: `${i * 120}ms` }}>
-              <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-20 transition duration-700 group-hover:scale-105 group-hover:opacity-40 group-focus-visible:opacity-40" />
-              <div className="relative flex h-full flex-col">
+            <article key={title} tabIndex={0} className="reveal group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ transitionDelay: `${i * 120}ms` }}>
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={img} alt={`${title} drilling operations`} loading="lazy" width={1536} height={1024} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div className="glass relative flex flex-1 flex-col p-6">
                 <svg viewBox="0 0 24 24" className="h-10 w-10 fill-none stroke-primary" strokeWidth={1.5} aria-hidden><path d={d} /></svg>
-                <h3 className="mt-auto font-display text-3xl font-bold">{t(title)}</h3>
+                <h3 className="mt-5 font-display text-2xl font-bold">{t(title)}</h3>
                 <p className="mt-3 text-muted-foreground">{t(p)}</p>
                 <div className="mt-6 h-px w-12 bg-primary transition-all duration-500 group-hover:w-full" />
               </div>
@@ -208,12 +212,11 @@ function Index() {
           {[
             ["Brenna Field", "North Sea, Norway", "6,840 m", offshore],
             ["Hengill Deep", "Hengill, Iceland", "4,450 m", geo],
-            ["Kraton Ridge", "Pilbara, Australia", "2,310 m", bit],
+            ["Kraton Ridge", "Pilbara, Australia", "2,310 m", mining],
             ["Permian Edge", "Texas, USA", "7,120 m", hero],
           ].map(([n, l, d, img]) => (
             <article key={n} className="group relative h-[520px] w-[80vw] max-w-[400px] shrink-0 snap-start overflow-hidden rounded-lg">
               <img src={img} alt={`${n} drilling site, ${l}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-hero-fade" />
               <div className="glass absolute inset-x-0 bottom-0 p-8">
                 <p className="text-xs uppercase tracking-widest text-primary">{l}</p>
                 <h3 className="mt-2 font-display text-3xl font-bold">{n}</h3>
@@ -227,7 +230,9 @@ function Index() {
 
       {/* SAFETY */}
       <section id="safety" className="scroll-mt-24 border-y border-border">
-        <div className="reveal mx-auto max-w-7xl px-6 py-32">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <img src={crew} alt="Drilling engineers in protective equipment conducting a site safety briefing" loading="lazy" width={1536} height={1024} className="mb-12 aspect-[3/2] w-full rounded-lg object-cover md:aspect-[21/9]" />
+          <div className="reveal">
           <p className="text-xs uppercase tracking-[0.4em] text-primary">{t("04 — Safety & standards")}</p>
           <h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] md:text-8xl">{t("Safety isn't a policy.")}<br /><span className="text-molten">{t("It's physics.")}</span></h2>
           <ul className="mt-12 flex flex-wrap gap-3">
@@ -235,6 +240,7 @@ function Index() {
               <li key={c} className="glass rounded-full px-5 py-2 text-sm font-medium">{c}</li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 
