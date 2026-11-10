@@ -2,5 +2,9 @@
 - [x] Apply frosted-glass styling to homepage surfaces.
 - [x] Add working top-left language selection.
 - [x] Verify mobile and desktop appearance and language switching.
-- [ ] Add compelling drilling-site and crew imagery to the homepage.
-- [ ] Verify new images render on desktop and mobile.
+- [x] Add compelling drilling-site and crew imagery to the homepage.
+- [x] Verify new images render on desktop and mobile.
+- [ ] Remove the visible watermark where available.
+- [ ] Replace the browser icon with the homepage brand mark.
+- [ ] Add company name and logo to worker uniforms and improve photo realism.
+- [ ] Verify the updated images and browser icon.
