@@ -3,6 +3,12 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 export const languages = { en: "English", es: "Español", fr: "Français" };
 type Language = keyof typeof languages;
 const translations: Record<string, [string, string]> = {
+  "Oil Rig Services": ["Servicios de plataformas petrolíferas", "Services de plateformes pétrolières"],
+  "VorTech · Onshore & offshore": ["VorTech · En tierra y en alta mar", "VorTech · À terre et en mer"],
+  "Oil rig services and precision drilling for onshore and offshore energy projects.": ["Servicios de plataformas petrolíferas y perforación de precisión para proyectos energéticos terrestres y marinos.", "Services de plateformes pétrolières et forage de précision pour les projets énergétiques terrestres et offshore."],
+  "Oil rig expertise. From deck to depth.": ["Experiencia petrolífera. De la cubierta a la profundidad.", "Expertise pétrolière. Du pont aux profondeurs."],
+  "Onshore and offshore drilling services for oil and gas projects.": ["Servicios de perforación terrestre y marina para proyectos de petróleo y gas.", "Services de forage à terre et en mer pour les projets pétroliers et gaziers."],
+  "Oil rig services and deep-drilling expertise for energy, mining and infrastructure.": ["Servicios de plataformas petrolíferas y perforación profunda para energía, minería e infraestructura.", "Services de plateformes pétrolières et expertise du forage profond pour l’énergie, les mines et les infrastructures."],
   "Capabilities": ["Capacidades", "Expertises"],
   "Projects": ["Proyectos", "Projets"],
   "Safety": ["Seguridad", "Sécurité"],

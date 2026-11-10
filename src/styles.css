@@ -102,6 +102,7 @@
   --sidebar: oklch(0.18 0.006 60); --sidebar-foreground: oklch(0.96 0.01 80); --sidebar-primary: oklch(0.74 0.17 55); --sidebar-primary-foreground: oklch(0.14 0 0); --sidebar-accent: oklch(0.22 0.006 60); --sidebar-accent-foreground: oklch(0.96 0.01 80); --sidebar-border: oklch(1 0 0 / 10%); --sidebar-ring: oklch(0.74 0.17 55);
   --gradient-molten: linear-gradient(120deg, var(--accent), var(--primary) 50%, var(--primary-glow));
   --gradient-fade: linear-gradient(180deg, oklch(0.14 0.005 60 / 30%), oklch(0.14 0.005 60 / 60%) 60%, var(--background));
+  --gradient-oil-rig: linear-gradient(90deg, oklch(0.14 0.005 60 / 88%), oklch(0.14 0.005 60 / 50%) 43%, transparent 76%), linear-gradient(0deg, var(--background), transparent 45%);
   --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 60%, transparent);
   --glass-surface: oklch(0.8 0.015 210 / 7%);
   --glass-border: oklch(0.96 0.01 210 / 22%);
@@ -129,6 +130,7 @@
 @utility text-molten { background: var(--gradient-molten); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility bg-molten { background: var(--gradient-molten); }
 @utility bg-hero-fade { background: var(--gradient-fade); }
+@utility bg-oil-rig-fade { background: var(--gradient-oil-rig); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility glass { background: var(--glass-surface); border: 1px solid var(--glass-border); backdrop-filter: blur(24px) saturate(135%); box-shadow: var(--shadow-glass); }
 @utility glass-menu { background: var(--glass-menu); border: 1px solid var(--glass-border); backdrop-filter: blur(24px) saturate(135%); box-shadow: var(--shadow-glass); }
