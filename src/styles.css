@@ -63,6 +63,7 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-primary-glow: var(--primary-glow);
+  --color-glass-surface: var(--glass-surface);
   --font-display: "Clash Display", "Space Grotesk", sans-serif;
   --font-sans: "Space Grotesk", sans-serif;
   --color-sidebar: var(--sidebar);
@@ -102,6 +103,11 @@
   --gradient-molten: linear-gradient(120deg, var(--accent), var(--primary) 50%, var(--primary-glow));
   --gradient-fade: linear-gradient(180deg, oklch(0.14 0.005 60 / 30%), oklch(0.14 0.005 60 / 60%) 60%, var(--background));
   --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  --glass-surface: oklch(0.8 0.015 210 / 7%);
+  --glass-border: oklch(0.96 0.01 210 / 22%);
+  --glass-highlight: oklch(1 0 0 / 12%);
+  --glass-menu: oklch(0.2 0.008 210 / 92%);
+  --shadow-glass: inset 0 1px 0 var(--glass-highlight), 0 12px 36px oklch(0.05 0 0 / 18%);
 }
 
 @layer base {
@@ -118,13 +124,14 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1,h2,h3 { font-family: var(--font-display); letter-spacing: 0; }
 }
 @utility text-molten { background: var(--gradient-molten); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility bg-molten { background: var(--gradient-molten); }
 @utility bg-hero-fade { background: var(--gradient-fade); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
-@utility glass { background: oklch(1 0 0 / 4%); border: 1px solid oklch(1 0 0 / 10%); backdrop-filter: blur(16px); }
+@utility glass { background: var(--glass-surface); border: 1px solid var(--glass-border); backdrop-filter: blur(24px) saturate(135%); box-shadow: var(--shadow-glass); }
+@utility glass-menu { background: var(--glass-menu); border: 1px solid var(--glass-border); backdrop-filter: blur(24px) saturate(135%); box-shadow: var(--shadow-glass); }
 @utility grain {
   &::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.06;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

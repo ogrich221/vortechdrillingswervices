@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Globe, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import { LanguageProvider, languages, useLanguage } from "@/lib/language";
 import hero from "@/assets/hero-rig.jpg";
 import bit from "@/assets/drill-bit.jpg";
-import offshore from "@/assets/proj-offshore.jpg";
+import offshore from "@/assets/offshore-daylight.jpg";
+import mining from "@/assets/mining-field.jpg";
+import crew from "@/assets/drilling-crew.jpg";
 import geo from "@/assets/proj-geo.jpg";
 
 export const Route = createFileRoute("/")({
@@ -16,7 +22,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: () => <LanguageProvider><Index /></LanguageProvider>,
 });
 
 const NAV = ["Capabilities", "Projects", "Safety", "About", "Careers", "Contact"];
@@ -69,6 +75,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 function Index() {
+  const { language, setLanguage, t } = useLanguage();
   useReveal();
   const [scrolled, setScrolled] = useState(false);
   const [wi, setWi] = useState(0);
@@ -81,44 +88,54 @@ function Index() {
   }, []);
 
   return (
-    <div id="top" className="grain relative overflow-x-hidden">
+    <div id="top" className="relative overflow-x-hidden">
       {/* NAV */}
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "glass py-3" : "py-6"}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "glass py-3" : "glass py-4"}`}>
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6" aria-label="Main">
-          <Logo />
-          <ul className="hidden gap-8 text-sm text-muted-foreground md:flex">
+          <div className="flex items-center gap-3 lg:gap-5">
+            <Select value={language} onValueChange={setLanguage}>
+              <SelectTrigger aria-label="Language" className="glass h-9 w-[82px] shrink-0 gap-1 px-2 text-xs uppercase">
+                <Globe className="h-3.5 w-3.5 shrink-0" /><SelectValue>{language}</SelectValue>
+              </SelectTrigger>
+              <SelectContent className="glass-menu">
+                {Object.entries(languages).map(([code, name]) => <SelectItem key={code} value={code}>{name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Logo />
+          </div>
+          <ul className="hidden gap-5 text-xs text-foreground/80 xl:flex">
             {NAV.map((n) => (
-              <li key={n}><a href={`#${n.toLowerCase()}`} className="transition-colors hover:text-primary focus-visible:text-primary">{n}</a></li>
+              <li key={n}><a href={`#${n.toLowerCase()}`} className="transition-colors hover:text-primary focus-visible:text-primary">{t(n)}</a></li>
             ))}
           </ul>
-          <a href="#contact" className="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:shadow-glow md:inline-block">Request a Quote</a>
-          <button className="md:hidden text-sm" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+          <a href="#contact" className="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:shadow-glow xl:inline-block">{t("Request a Quote")}</a>
+          <Button variant="ghost" size="icon" className="xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
         </nav>
         {open && (
-          <ul className="glass mx-6 mt-3 rounded-xl p-4 md:hidden">
-            {NAV.map((n) => <li key={n}><a onClick={() => setOpen(false)} href={`#${n.toLowerCase()}`} className="block py-2">{n}</a></li>)}
+          <ul className="glass-menu mx-6 mt-3 rounded-lg p-4 xl:hidden">
+            {NAV.map((n) => <li key={n}><a onClick={() => setOpen(false)} href={`#${n.toLowerCase()}`} className="block py-2">{t(n)}</a></li>)}
           </ul>
         )}
       </header>
 
       {/* HERO */}
-      <section className="relative flex min-h-screen items-end pb-24">
+      <section className="relative flex min-h-[min(760px,92svh)] items-end pb-12 pt-28 sm:pb-16">
         <img src={hero} alt="Drilling rig glowing at dusk with embers in the air" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-hero-fade" />
         <div className="relative mx-auto w-full max-w-7xl px-6">
-          <p className="mb-6 text-xs uppercase tracking-[0.4em] text-primary">Deep-drilling specialists · Est. 2001</p>
-          <h1 className="font-display text-5xl font-bold leading-[0.9] sm:text-7xl lg:text-[8.5rem]">
-            WE GO WHERE<br />OTHERS STOP.
+          <p className="mb-4 text-[10px] uppercase tracking-widest text-primary">{t("Deep-drilling specialists · Est. 2001")}</p>
+          <h1 className="max-w-4xl font-display text-[1.65rem] font-bold leading-[1.08] sm:text-4xl lg:text-[4rem]">
+            {t("WE GO WHERE")}<br />{t("OTHERS STOP.")}
             <span className="mt-2 block h-[1em] overflow-hidden">
-              <span key={wi} className="animate-word inline-block text-molten">{WORDS[wi]}.</span>
+              <span key={wi} className="animate-word inline-block text-molten">{t(WORDS[wi] ?? "DEEPER")}.</span>
             </span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg text-muted-foreground">
-            Precision deep-drilling solutions for energy, mining, and infrastructure — engineered for the most demanding ground on Earth.
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-foreground/80 sm:text-base">
+            {t("Precision deep-drilling solutions for energy, mining, and infrastructure — engineered for the most demanding ground on Earth.")}
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#contact" className="rounded-full bg-molten px-8 py-4 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">Request a Quote</a>
-            <a href="#capabilities" className="rounded-full border border-foreground/30 px-8 py-4 font-semibold transition hover:border-primary hover:text-primary">Explore Capabilities</a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#contact" className="rounded-lg bg-molten px-5 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">{t("Request a Quote")}</a>
+            <a href="#capabilities" className="glass rounded-lg px-5 py-3 font-semibold transition hover:border-primary hover:text-primary">{t("Explore Capabilities")}</a>
           </div>
         </div>
       </section>
@@ -129,7 +146,7 @@ function Index() {
           {[[12000, "+", "Wells drilled"], [40, "+", "Countries"], [25, "", "Years in operation"], [0, "", "Lost-time incidents target"]].map(([n, s, l]) => (
             <div key={l as string}>
               <div className="font-display text-4xl font-bold text-molten md:text-5xl"><Counter to={n as number} suffix={s as string} /></div>
-              <div className="mt-2 text-sm text-muted-foreground">{l}</div>
+              <div className="mt-2 text-sm text-muted-foreground">{t(l as string)}</div>
             </div>
           ))}
         </div>
@@ -144,15 +161,17 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             ["Oil & Gas", "Onshore and offshore wells to 9,000 m TVD.", offshore, "M4 20h16M8 20V8l4-4 4 4v12"],
-            ["Mining Exploration", "Diamond core recovery above 98% in fractured rock.", bit, "M12 3l8 6-8 12L4 9z"],
+            ["Mining Exploration", "Diamond core recovery above 98% in fractured rock.", mining, "M12 3l8 6-8 12L4 9z"],
             ["Geothermal & Infrastructure", "High-temp wells operating at 350°C bottomhole.", geo, "M12 3c3 4 5 7 5 10a5 5 0 01-10 0c0-3 2-6 5-10z"],
-          ].map(([t, p, img, d], i) => (
-            <article key={t} tabIndex={0} className="reveal group relative h-[460px] overflow-hidden rounded-2xl border border-border bg-card p-8 outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ transitionDelay: `${i * 120}ms` }}>
-              <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 group-hover:scale-105 group-hover:opacity-40 group-focus-visible:opacity-40" />
-              <div className="relative flex h-full flex-col">
+          ].map(([title, p, img, d], i) => (
+            <article key={title} tabIndex={0} className="reveal group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ transitionDelay: `${i * 120}ms` }}>
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={img} alt={`${title} drilling operations`} loading="lazy" width={1536} height={1024} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div className="glass relative flex flex-1 flex-col p-6">
                 <svg viewBox="0 0 24 24" className="h-10 w-10 fill-none stroke-primary" strokeWidth={1.5} aria-hidden><path d={d} /></svg>
-                <h3 className="mt-auto font-display text-3xl font-bold">{t}</h3>
-                <p className="mt-3 text-muted-foreground">{p}</p>
+                <h3 className="mt-5 font-display text-2xl font-bold">{t(title)}</h3>
+                <p className="mt-3 text-muted-foreground">{t(p)}</p>
                 <div className="mt-6 h-px w-12 bg-primary transition-all duration-500 group-hover:w-full" />
               </div>
             </article>
@@ -161,25 +180,25 @@ function Index() {
       </section>
 
       {/* ENGINEERED */}
-      <section id="about" className="scroll-mt-24 border-y border-border bg-card/40">
+      <section id="about" className="scroll-mt-24 border-y border-border bg-glass-surface">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-32 lg:grid-cols-2">
-          <div className="reveal relative overflow-hidden rounded-2xl">
+          <div className="reveal relative overflow-hidden rounded-lg">
             <img src={bit} alt="PDC drill bit with polycrystalline diamond cutters" loading="lazy" width={1024} height={1024} className="w-full" />
             <div className="animate-scan absolute inset-x-0 h-px bg-primary shadow-glow" />
             {[["18%", "22%", "PDC cutters · 13 mm"], ["62%", "48%", "Hydraulic nozzles ×6"], ["30%", "78%", "API reg. connection"]].map(([x, y, l]) => (
               <div key={l} className="absolute flex items-center gap-2 text-xs" style={{ left: x, top: y }}>
                 <span className="h-2 w-2 rounded-full bg-primary shadow-glow" />
-                <span className="glass rounded px-2 py-1">{l}</span>
+                <span className="glass rounded px-2 py-1">{t(l)}</span>
               </div>
             ))}
           </div>
           <div className="reveal">
-            <p className="text-xs uppercase tracking-[0.4em] text-primary">02 — Technology</p>
-            <h2 className="mt-4 font-display text-5xl font-bold leading-none md:text-6xl">Engineered to the <span className="text-molten">millimeter.</span></h2>
-            <p className="mt-6 text-lg text-muted-foreground">Our proprietary VTX™ steering platform fuses real-time downhole telemetry with predictive geomechanics, holding wellbore trajectory within ±2 mm per 100 m — even through interbedded, high-pressure formations.</p>
+            <p className="text-xs uppercase tracking-[0.4em] text-primary">{t("02 — Technology")}</p>
+            <h2 className="mt-4 font-display text-5xl font-bold leading-none md:text-6xl">{t("Engineered to the")} <span className="text-molten">{t("millimeter.")}</span></h2>
+            <p className="mt-6 text-lg text-muted-foreground">{t("Our proprietary VTX™ steering platform fuses real-time downhole telemetry with predictive geomechanics, holding wellbore trajectory within ±2 mm per 100 m — even through interbedded, high-pressure formations.")}</p>
             <dl className="mt-10 grid grid-cols-2 gap-6">
               {[["±2 mm", "Trajectory tolerance"], ["37%", "Faster rate of penetration"], ["24/7", "Remote ops center"], ["0.3 s", "Telemetry latency"]].map(([a, b]) => (
-                <div key={b} className="border-l border-primary/50 pl-4"><dt className="font-display text-2xl font-bold">{a}</dt><dd className="text-sm text-muted-foreground">{b}</dd></div>
+                <div key={b} className="border-l border-primary/50 pl-4"><dt className="font-display text-2xl font-bold">{a}</dt><dd className="text-sm text-muted-foreground">{t(b)}</dd></div>
               ))}
             </dl>
           </div>
@@ -193,16 +212,15 @@ function Index() {
           {[
             ["Brenna Field", "North Sea, Norway", "6,840 m", offshore],
             ["Hengill Deep", "Hengill, Iceland", "4,450 m", geo],
-            ["Kraton Ridge", "Pilbara, Australia", "2,310 m", bit],
+            ["Kraton Ridge", "Pilbara, Australia", "2,310 m", mining],
             ["Permian Edge", "Texas, USA", "7,120 m", hero],
           ].map(([n, l, d, img]) => (
-            <article key={n} className="group relative h-[520px] w-[80vw] max-w-[400px] shrink-0 snap-start overflow-hidden rounded-2xl">
+            <article key={n} className="group relative h-[520px] w-[80vw] max-w-[400px] shrink-0 snap-start overflow-hidden rounded-lg">
               <img src={img} alt={`${n} drilling site, ${l}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-hero-fade" />
-              <div className="absolute inset-x-0 bottom-0 p-8">
+              <div className="glass absolute inset-x-0 bottom-0 p-8">
                 <p className="text-xs uppercase tracking-widest text-primary">{l}</p>
                 <h3 className="mt-2 font-display text-3xl font-bold">{n}</h3>
-                <p className="mt-4 text-sm text-muted-foreground">Depth achieved</p>
+                <p className="mt-4 text-sm text-muted-foreground">{t("Depth achieved")}</p>
                 <p className="font-display text-4xl font-bold text-molten">{d}</p>
               </div>
             </article>
@@ -212,77 +230,82 @@ function Index() {
 
       {/* SAFETY */}
       <section id="safety" className="scroll-mt-24 border-y border-border">
-        <div className="reveal mx-auto max-w-7xl px-6 py-32">
-          <p className="text-xs uppercase tracking-[0.4em] text-primary">04 — Safety & standards</p>
-          <h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] md:text-8xl">Safety isn't a policy.<br /><span className="text-molten">It's physics.</span></h2>
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <img src={crew} alt="Drilling engineers in protective equipment conducting a site safety briefing" loading="lazy" width={1536} height={1024} className="mb-12 aspect-[3/2] w-full rounded-lg object-cover md:aspect-[21/9]" />
+          <div className="reveal">
+          <p className="text-xs uppercase tracking-[0.4em] text-primary">{t("04 — Safety & standards")}</p>
+          <h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] md:text-8xl">{t("Safety isn't a policy.")}<br /><span className="text-molten">{t("It's physics.")}</span></h2>
           <ul className="mt-12 flex flex-wrap gap-3">
             {["ISO 9001", "ISO 14001", "ISO 45001", "API Spec Q2", "IADC Member", "IWCF Certified"].map((c) => (
               <li key={c} className="glass rounded-full px-5 py-2 text-sm font-medium">{c}</li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 
       {/* QUOTE */}
       <section className="mx-auto max-w-5xl px-6 py-32 text-center">
         <blockquote className="reveal">
-          <p className="font-display text-3xl font-semibold leading-tight md:text-5xl">“VorTech reached target depth eleven days ahead of plan — in ground three other contractors had walked away from.”</p>
-          <footer className="mt-8 text-muted-foreground">Ingrid Halvorsen · VP Drilling Operations, Nordsea Energy</footer>
+          <p className="font-display text-3xl font-semibold leading-tight md:text-5xl">{t("“VorTech reached target depth eleven days ahead of plan — in ground three other contractors had walked away from.”")}</p>
+          <footer className="mt-8 text-muted-foreground">{t("Ingrid Halvorsen · VP Drilling Operations, Nordsea Energy")}</footer>
         </blockquote>
       </section>
 
       {/* CTA */}
       <section id="careers" className="bg-molten scroll-mt-24">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-20 text-primary-foreground md:flex-row md:items-center">
-          <h2 className="font-display text-4xl font-bold leading-none md:text-6xl">Have a project below the surface?<br />Let's talk.</h2>
-          <a href="#contact" className="shrink-0 rounded-full bg-background px-8 py-4 font-semibold text-foreground transition hover:scale-[1.03]">Start a conversation →</a>
+          <h2 className="font-display text-4xl font-bold leading-none md:text-6xl">{t("Have a project below the surface?")}<br />{t("Let's talk.")}</h2>
+          <a href="#contact" className="shrink-0 rounded-full bg-background px-8 py-4 font-semibold text-foreground transition hover:scale-[1.03]">{t("Start a conversation →")}</a>
         </div>
       </section>
 
       {/* CONTACT */}
       <section id="contact" className="mx-auto grid max-w-7xl scroll-mt-24 gap-16 px-6 py-32 lg:grid-cols-2">
         <div>
-          <p className="text-xs uppercase tracking-[0.4em] text-primary">05 — Contact</p>
-          <h2 className="mt-4 font-display text-5xl font-bold">Request a quote.</h2>
-          <p className="mt-6 text-muted-foreground">Tell us about the ground, the depth and the deadline. A drilling engineer will respond within one business day.</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-primary">{t("05 — Contact")}</p>
+          <h2 className="mt-4 font-display text-5xl font-bold">{t("Request a quote.")}</h2>
+          <p className="mt-6 text-muted-foreground">{t("Tell us about the ground, the depth and the deadline. A drilling engineer will respond within one business day.")}</p>
         </div>
         <ContactForm />
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-border bg-card/40">
+      <footer className="border-t border-border bg-glass-surface">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
-          <div><Logo /><p className="mt-4 text-sm text-muted-foreground">Deep-drilling services for energy, mining, geothermal and infrastructure.<br />Houston · Aberdeen · Perth</p></div>
+          <div><Logo /><p className="mt-4 text-sm text-muted-foreground">{t("Deep-drilling services for energy, mining, geothermal and infrastructure.")}<br />Houston · Aberdeen · Perth</p></div>
           <FooterCol t="Company" items={NAV} />
           <FooterCol t="Certifications" items={["ISO 9001", "ISO 45001", "API Spec Q2", "IADC"]} />
           <div>
-            <h3 className="text-sm font-semibold">Follow</h3>
+            <h3 className="text-sm font-semibold">{t("Follow")}</h3>
             <div className="mt-4 flex gap-3">
               {["in", "X", "YT"].map((s) => <a key={s} href="#" aria-label={s} className="grid h-10 w-10 place-items-center rounded-full border border-border text-xs hover:border-primary hover:text-primary">{s}</a>)}
             </div>
           </div>
         </div>
-        <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 VorTech Drilling Group. Drilled with precision.</p>
+        <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 VorTech Drilling Group. {t("Drilled with precision.")}</p>
       </footer>
     </div>
   );
 }
 
-function SectionHead({ k, t }: { k: string; t: string }) {
+function SectionHead({ k, t: title }: { k: string; t: string }) {
+  const { t } = useLanguage();
   return (
     <div className="reveal mb-14">
-      <p className="text-xs uppercase tracking-[0.4em] text-primary">{k}</p>
-      <h2 className="mt-4 font-display text-5xl font-bold md:text-6xl">{t}</h2>
+      <p className="text-xs uppercase tracking-[0.4em] text-primary">{t(k)}</p>
+      <h2 className="mt-4 font-display text-5xl font-bold md:text-6xl">{t(title)}</h2>
     </div>
   );
 }
 
-function FooterCol({ t, items }: { t: string; items: string[] }) {
+function FooterCol({ t: title, items }: { t: string; items: string[] }) {
+  const { t } = useLanguage();
   return (
     <div>
-      <h3 className="text-sm font-semibold">{t}</h3>
+      <h3 className="text-sm font-semibold">{t(title)}</h3>
       <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-        {items.map((i) => <li key={i}><a href={`#${i.toLowerCase()}`} className="hover:text-primary">{i}</a></li>)}
+        {items.map((i) => <li key={i}><a href={`#${i.toLowerCase()}`} className="hover:text-primary">{t(i)}</a></li>)}
       </ul>
     </div>
   );
@@ -292,23 +315,24 @@ const field = "peer w-full rounded-xl border border-input bg-transparent px-4 pb
 const label = "pointer-events-none absolute left-4 top-4 text-muted-foreground transition-all peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs";
 
 function ContactForm() {
+  const { t } = useLanguage();
   const [sent, setSent] = useState(false);
   const submit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
-  if (sent) return <div className="glass rounded-2xl p-10"><h3 className="font-display text-3xl font-bold">Thank you.</h3><p className="mt-3 text-muted-foreground">We'll be in touch within one business day.</p></div>;
+  if (sent) return <div className="glass rounded-lg p-10"><h3 className="font-display text-3xl font-bold">{t("Thank you.")}</h3><p className="mt-3 text-muted-foreground">{t("We'll be in touch within one business day.")}</p></div>;
   return (
-    <form onSubmit={submit} className="glass space-y-5 rounded-2xl p-8">
+    <form onSubmit={submit} className="glass space-y-5 rounded-lg p-8">
       {[["name", "Name"], ["company", "Company"]].map(([id, l]) => (
-        <div key={id} className="relative"><input id={id} required placeholder=" " className={field} /><label htmlFor={id} className={label}>{l}</label></div>
+        <div key={id} className="relative"><input id={id} required placeholder=" " className={field} /><label htmlFor={id} className={label}>{t(l)}</label></div>
       ))}
       <div className="relative">
         <select id="type" required defaultValue="" className={`${field} appearance-none bg-card`}>
-          <option value="" disabled>Select…</option>
-          <option>Oil & Gas</option><option>Mining Exploration</option><option>Geothermal</option><option>Infrastructure</option>
+          <option value="" disabled>{t("Select…")}</option>
+          <option>{t("Oil & Gas")}</option><option>{t("Mining Exploration")}</option><option>{t("Geothermal")}</option><option>{t("Infrastructure")}</option>
         </select>
-        <label htmlFor="type" className="pointer-events-none absolute left-4 top-1.5 text-xs text-muted-foreground">Project type</label>
+        <label htmlFor="type" className="pointer-events-none absolute left-4 top-1.5 text-xs text-muted-foreground">{t("Project type")}</label>
       </div>
-      <div className="relative"><textarea id="msg" rows={4} required placeholder=" " className={field} /><label htmlFor="msg" className={label}>Message</label></div>
-      <button className="w-full rounded-full bg-molten py-4 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.01]">Send request</button>
+      <div className="relative"><textarea id="msg" rows={4} required placeholder=" " className={field} /><label htmlFor="msg" className={label}>{t("Message")}</label></div>
+      <Button type="submit" className="h-12 w-full bg-molten font-semibold text-primary-foreground shadow-glow">{t("Send request")}</Button>
     </form>
   );
 }
