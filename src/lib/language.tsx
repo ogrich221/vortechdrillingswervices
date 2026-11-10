@@ -70,7 +70,7 @@ const translations: Record<string, [string, string]> = {
   "We'll be in touch within one business day.": ["Nos pondremos en contacto en un día hábil.", "Nous vous contacterons sous un jour ouvré."],
   "Drilled with precision.": ["Perforado con precisión.", "Foré avec précision."],
 };
-const LanguageContext = createContext({ language: "en", setLanguage: (_value: string) => {}, t: (text: string) => text });
+const LanguageContext = createContext({ language: "en", setLanguage: (_value: string) => {}, t: (text: string | undefined) => text ?? "" });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("en");
@@ -80,7 +80,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       document.documentElement.lang = value;
     }
   };
-  const t = (text: string) => language === "en" ? text : translations[text]?.[language === "es" ? 0 : 1] ?? text;
+  const t = (text: string | undefined) => {
+    if (!text) return "";
+    return language === "en" ? text : translations[text]?.[language === "es" ? 0 : 1] ?? text;
+  };
   return <LanguageContext.Provider value={{ language, setLanguage: changeLanguage, t }}>{children}</LanguageContext.Provider>;
 }
 

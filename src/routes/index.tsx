@@ -129,7 +129,7 @@ function Index() {
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-foreground/80 sm:text-base">
-            Precision deep-drilling solutions for energy, mining, and infrastructure — engineered for the most demanding ground on Earth.
+            {t("Precision deep-drilling solutions for energy, mining, and infrastructure — engineered for the most demanding ground on Earth.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#contact" className="rounded-lg bg-molten px-5 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">{t("Request a Quote")}</a>
@@ -277,7 +277,7 @@ function Index() {
             </div>
           </div>
         </div>
-        <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 VorTech Drilling Group. Drilled with precision.</p>
+        <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 VorTech Drilling Group. {t("Drilled with precision.")}</p>
       </footer>
     </div>
   );
