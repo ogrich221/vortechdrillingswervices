@@ -7,8 +7,8 @@ import { LanguageProvider, languages, useLanguage } from "@/lib/language";
 import hero from "@/assets/hero-rig.jpg";
 import bit from "@/assets/drill-bit.jpg";
 import offshore from "@/assets/offshore-daylight.jpg";
-import mining from "@/assets/mining-field.jpg";
-import crew from "@/assets/drilling-crew.jpg";
+import mining from "@/assets/mining-field-branded.jpg";
+import crew from "@/assets/drilling-crew-branded.jpg";
 import geo from "@/assets/proj-geo.jpg";
 
 export const Route = createFileRoute("/")({
