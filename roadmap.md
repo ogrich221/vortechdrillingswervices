@@ -4,7 +4,7 @@
 - [x] Verify mobile and desktop appearance and language switching.
 - [x] Add compelling drilling-site and crew imagery to the homepage.
 - [x] Verify new images render on desktop and mobile.
-- [ ] Remove the visible watermark where available.
-- [ ] Replace the browser icon with the homepage brand mark.
-- [ ] Add company name and logo to worker uniforms and improve photo realism.
-- [ ] Verify the updated images and browser icon.
+- [x] Hide the Lovable watermark on published pages.
+- [x] Replace the browser icon with the homepage brand mark.
+- [x] Add company name and logo to worker uniforms and improve photo realism.
+- [x] Verify the updated images and browser icon.
