@@ -8,3 +8,5 @@
 - [x] Replace the browser icon with the homepage brand mark.
 - [x] Add company name and logo to worker uniforms and improve photo realism.
 - [x] Verify the updated images and browser icon.
+- [x] Make oil rig services the main homepage theme and top image.
+- [x] Verify oil rig focus on desktop and mobile.

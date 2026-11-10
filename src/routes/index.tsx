@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { LanguageProvider, languages, useLanguage } from "@/lib/language";
 import hero from "@/assets/hero-rig.jpg";
+import oilRigHero from "@/assets/oil-rig-hero.jpg";
 import bit from "@/assets/drill-bit.jpg";
 import offshore from "@/assets/offshore-daylight.jpg";
 import mining from "@/assets/mining-field-branded.jpg";
@@ -14,10 +15,10 @@ import geo from "@/assets/proj-geo.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VorTech Drilling Group — We Go Where Others Stop" },
-      { name: "description", content: "Precision deep-drilling for oil & gas, mining exploration, geothermal and infrastructure — engineered for the most demanding ground on Earth." },
-      { property: "og:title", content: "VorTech Drilling Group" },
-      { property: "og:description", content: "Precision deep-drilling solutions for energy, mining, and infrastructure." },
+      { title: "VorTech — Oil Rig Services & Precision Drilling" },
+      { name: "description", content: "VorTech oil rig services and precision drilling for onshore and offshore energy projects, with expertise in mining, geothermal and infrastructure." },
+      { property: "og:title", content: "VorTech — Oil Rig Services & Precision Drilling" },
+      { property: "og:description", content: "Oil rig services and precision drilling for onshore and offshore energy projects." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -119,19 +120,20 @@ function Index() {
       </header>
 
       {/* HERO */}
-      <section className="relative flex min-h-[min(760px,92svh)] items-end pb-12 pt-28 sm:pb-16">
-        <img src={hero} alt="Drilling rig glowing at dusk with embers in the air" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
-        <div className="absolute inset-0 bg-hero-fade" />
+      <section className="relative flex min-h-[640px] items-end pb-10 pt-28 sm:min-h-[680px] sm:pb-16">
+        <img src={oilRigHero} alt="Offshore oil rig with a tall drilling derrick, deck cranes and ocean surroundings" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-center" fetchPriority="high" />
+        <div className="absolute inset-0 bg-oil-rig-fade" />
         <div className="relative mx-auto w-full max-w-7xl px-6">
-          <p className="mb-4 text-[10px] uppercase tracking-widest text-primary">{t("Deep-drilling specialists · Est. 2001")}</p>
-          <h1 className="max-w-4xl font-display text-[1.65rem] font-bold leading-[1.08] sm:text-4xl lg:text-[4rem]">
-            {t("WE GO WHERE")}<br />{t("OTHERS STOP.")}
+          <p className="mb-4 text-[10px] uppercase tracking-widest text-primary">{t("VorTech · Onshore & offshore")}</p>
+          <h1 className="max-w-xl font-display text-3xl font-bold leading-[1.08] sm:text-4xl lg:text-[4rem]">{t("Oil Rig Services")}</h1>
+          <p className="mt-5 max-w-xl font-display text-lg font-semibold leading-tight sm:text-2xl">
+            {t("WE GO WHERE")} {t("OTHERS STOP.")}
             <span className="mt-2 block h-[1em] overflow-hidden">
               <span key={wi} className="animate-word inline-block text-molten">{t(WORDS[wi] ?? "DEEPER")}.</span>
             </span>
-          </h1>
+          </p>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-foreground/80 sm:text-base">
-            {t("Precision deep-drilling solutions for energy, mining, and infrastructure — engineered for the most demanding ground on Earth.")}
+            {t("Oil rig services and precision drilling for onshore and offshore energy projects.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#contact" className="rounded-lg bg-molten px-5 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">{t("Request a Quote")}</a>
@@ -157,10 +159,10 @@ function Index() {
 
       {/* CAPABILITIES */}
       <section id="capabilities" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-32">
-        <SectionHead k="01 — Capabilities" t="Three disciplines. One standard." />
+        <SectionHead k="01 — Capabilities" t="Oil rig expertise. From deck to depth." />
         <div className="grid gap-6 md:grid-cols-3">
           {[
-            ["Oil & Gas", "Onshore and offshore wells to 9,000 m TVD.", offshore, "M4 20h16M8 20V8l4-4 4 4v12"],
+            ["Oil Rig Services", "Onshore and offshore drilling services for oil and gas projects.", offshore, "M4 20h16M8 20V8l4-4 4 4v12"],
             ["Mining Exploration", "Diamond core recovery above 98% in fractured rock.", mining, "M12 3l8 6-8 12L4 9z"],
             ["Geothermal & Infrastructure", "High-temp wells operating at 350°C bottomhole.", geo, "M12 3c3 4 5 7 5 10a5 5 0 01-10 0c0-3 2-6 5-10z"],
           ].map(([title, p, img, d], i) => (
@@ -273,7 +275,7 @@ function Index() {
       {/* FOOTER */}
       <footer className="border-t border-border bg-glass-surface">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
-          <div><Logo /><p className="mt-4 text-sm text-muted-foreground">{t("Deep-drilling services for energy, mining, geothermal and infrastructure.")}<br />Houston · Aberdeen · Perth</p></div>
+          <div><Logo /><p className="mt-4 text-sm text-muted-foreground">{t("Oil rig services and deep-drilling expertise for energy, mining and infrastructure.")}<br />Houston · Aberdeen · Perth</p></div>
           <FooterCol t="Company" items={NAV} />
           <FooterCol t="Certifications" items={["ISO 9001", "ISO 45001", "API Spec Q2", "IADC"]} />
           <div>
@@ -327,7 +329,7 @@ function ContactForm() {
       <div className="relative">
         <select id="type" required defaultValue="" className={`${field} appearance-none bg-card`}>
           <option value="" disabled>{t("Select…")}</option>
-          <option>{t("Oil & Gas")}</option><option>{t("Mining Exploration")}</option><option>{t("Geothermal")}</option><option>{t("Infrastructure")}</option>
+          <option>{t("Oil Rig Services")}</option><option>{t("Oil & Gas")}</option><option>{t("Mining Exploration")}</option><option>{t("Geothermal")}</option><option>{t("Infrastructure")}</option>
         </select>
         <label htmlFor="type" className="pointer-events-none absolute left-4 top-1.5 text-xs text-muted-foreground">{t("Project type")}</label>
       </div>
