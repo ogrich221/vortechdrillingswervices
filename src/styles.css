@@ -141,8 +141,12 @@
 @keyframes fade-up { from { opacity:0; transform: translateY(30px);} to {opacity:1; transform:none;} }
 @keyframes scan { 0%{ top:0 } 100% { top:100% } }
 @keyframes word-in { from { opacity:0; transform: translateY(60%); filter: blur(8px);} to {opacity:1; transform:none; filter:none;} }
+@keyframes live-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
 .reveal { opacity:0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.in { opacity:1; transform:none; }
-.animate-word { animation: word-in .6s ease both; }
-.animate-scan { animation: scan 4s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .reveal{opacity:1;transform:none} .animate-scan,.animate-word{animation:none} }
+@media (prefers-reduced-motion: no-preference) {
+  .animate-word { animation: word-in .6s ease both; }
+  .animate-scan { animation: scan 4s ease-in-out infinite alternate; }
+  .animate-live-dot { animation: live-dot 2s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal{opacity:1;transform:none} }
