@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep homepage translations in a shared language context and dictionary so navigation, sections, and forms switch together without changing anchor destinations.
+- Keep sitemap URLs router-derived through src/lib/sitemap.ts; every route requires an explicit staticData.sitemap decision to prevent accidental exposure of private pages. Use the public domain and omit lastmod without authoritative page-specific content timestamps.

@@ -10,3 +10,4 @@
 - [x] Verify the updated images and browser icon.
 - [x] Make oil rig services the main homepage theme and top image.
 - [x] Verify oil rig focus on desktop and mobile.
+- [x] Add and verify the approved sitemap correction and robots reference.

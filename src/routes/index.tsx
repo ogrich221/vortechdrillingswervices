@@ -19,6 +19,7 @@ import crew from "@/assets/drilling-crew-branded.jpg";
 import geo from "@/assets/proj-geo.jpg";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "VorTech — Oil Rig Services & Precision Drilling" },
